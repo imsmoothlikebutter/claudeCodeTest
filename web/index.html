@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Go Notes</h1><span id="status">Loading…</span></header>
+  <main>
+    <section id="editor">
+      <input id="title" placeholder="Title" maxlength="200">
+      <textarea id="body" placeholder="Write a note…" rows="6"></textarea>
+      <div class="row">
+        <button id="save" disabled>Save</button>
+        <button id="cancel" class="secondary" hidden>Cancel</button>
+        <span id="error"></span>
+      </div>
+    </section>
+    <input id="search" type="search" placeholder="Search notes…">
+    <ul id="list"></ul>
+  </main>
+  <script src="wasm_exec.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
