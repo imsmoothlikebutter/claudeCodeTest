@@ -5,9 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Go Notes</title>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try { const t = localStorage.getItem("go-notes-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
-  <header><h1>Go Notes</h1><span id="status">Loading…</span></header>
+  <header>
+    <h1>Go Notes</h1>
+    <span id="status">Loading…</span>
+    <button id="theme" class="secondary" type="button" aria-label="Toggle theme"></button>
+  </header>
   <main>
     <section id="editor">
       <input id="title" placeholder="Title" maxlength="200">

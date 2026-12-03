@@ -2,6 +2,23 @@
 const $ = (id) => document.getElementById(id);
 let editingId = 0;
 
+// Theme toggle: starts from the saved choice, else the system setting.
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+const currentTheme = () => document.documentElement.dataset.theme || (darkQuery.matches ? "dark" : "light");
+function updateThemeButton() {
+  const dark = currentTheme() === "dark";
+  $("theme").textContent = dark ? "☀️ Light" : "🌙 Dark";
+  $("theme").title = dark ? "Switch to light mode" : "Switch to dark mode";
+}
+$("theme").onclick = () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("go-notes-theme", next); } catch (e) {}
+  updateThemeButton();
+};
+darkQuery.addEventListener("change", updateThemeButton);
+updateThemeButton();
+
 function render() {
   const list = $("list");
   list.replaceChildren();
