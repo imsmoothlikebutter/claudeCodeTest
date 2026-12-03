@@ -7,6 +7,7 @@ Notes are stored in your browser's `localStorage`, so they stay on your device a
 - Create, edit, and delete notes
 - Search by title or body
 - Notes persist across page reloads
+- Light/dark theme toggle (defaults to your system setting, remembers your choice)
 
 ## Layout
 | Path | What |
